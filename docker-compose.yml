@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+translator-service:
+# Build the image from the Dockerfile in the current directory
+build: .
+# Map port 8000 on the host to port 8000 in the container
+ports:
+- "8000:8000"
+# Set this to a higher value if your model requires more resources
+# This also helps with starting up the service
+shm_size: '2gb'
+# Give the container enough time to start up the Ray cluster
+healthcheck:
+test: ["CMD", "curl", "-f", "http://localhost:8000"]
+interval: 30s
+timeout: 10s
+retries: 5
